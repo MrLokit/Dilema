@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0b0e" />
+    <meta
+      name="description"
+      content="Work through ethical dilemmas, make decisions, and see which principles of the ACM Code of Ethics you cross."
+    />
+    <title>Ethical Dilemmas</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" data-route-link aria-label="Ethical Dilemmas home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.4" />
+              <path d="M12 4.6a7.4 7.4 0 0 1 0 14.8V4.6Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">Ethical Dilemmas</span>
+        </a>
+
+        <div class="header-meta">
+          <span class="meta-code">ACM Code of Ethics</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="meta-count" id="header-count">Library</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <span>Read carefully. Choose deliberately.</span>
+      <span>Dilemmas persist on the server.</span>
+    </footer>
+
+    <input
+      class="visually-hidden"
+      id="file-input"
+      type="file"
+      accept=".json,application/json"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <noscript>
+      <div class="noscript-message">
+        Ethical Dilemmas needs JavaScript enabled to display the library and record your decisions.
+      </div>
+    </noscript>
+  </body>
+</html>

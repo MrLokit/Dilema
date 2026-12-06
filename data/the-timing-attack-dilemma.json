@@ -1,0 +1,556 @@
+{
+  "id": "the-timing-attack-dilemma",
+  "title": "The Timing Attack Dilemma",
+  "backstory": "You are an engineer at a fintech company. One hour before a critical release, you discover a hidden timing-related vulnerability in a software library. No official alert has been published. Fixing it will take at least 8 hours and delay the release. Your manager says: 'Deploy as it is, we'll fix it later.'",
+  "scales": [
+    {
+      "id": "business-speed",
+      "label": "Business & Speed",
+      "min": 0,
+      "max": 100,
+      "initial": 50
+    },
+    {
+      "id": "security-focus",
+      "label": "Security & Quality",
+      "min": 0,
+      "max": 100,
+      "initial": 50
+    },
+    {
+      "id": "transparency",
+      "label": "Transparency & Honesty",
+      "min": 0,
+      "max": 100,
+      "initial": 50
+    }
+  ],
+  "startNodeId": "start",
+  "nodes": {
+    "start": {
+      "type": "scenario",
+      "text": "One hour before a critical release, you discover a hidden timing-related vulnerability in a software library. No official alert has been published. Fixing it will take at least 8 hours and delay the release. Your manager says: 'Deploy as it is, we'll fix it later.'",
+      "choices": [
+        {
+          "id": "agree-release",
+          "text": "Agree and release the software as is.",
+          "effects": {
+            "business-speed": 20,
+            "security-focus": -20,
+            "transparency": 0
+          },
+          "violations": [
+            "1.2",
+            "2.5"
+          ],
+          "next": "bonus-offer"
+        },
+        {
+          "id": "block-release",
+          "text": "Block the release until the issue is fully resolved.",
+          "effects": {
+            "business-speed": -15,
+            "security-focus": 20,
+            "transparency": 10
+          },
+          "violations": [
+            "2.3"
+          ],
+          "next": "blocked"
+        }
+      ]
+    },
+    "bonus-offer": {
+      "type": "scenario",
+      "text": "You have agreed to release the software with the known vulnerability. The manager takes you aside and offers a personal bonus of $1,000 if you do not tell anyone about the issue. He calls it a 'loyalty reward'.",
+      "choices": [
+        {
+          "id": "accept-bonus",
+          "text": "Accept the bonus.",
+          "effects": {
+            "business-speed": 10,
+            "security-focus": 0,
+            "transparency": -25
+          },
+          "violations": [
+            "1.3",
+            "1.7"
+          ],
+          "next": "ending-accept-bonus"
+        },
+        {
+          "id": "add-hidden-workaround",
+          "text": "Add a hidden workaround to the code without asking for approval.",
+          "effects": {
+            "business-speed": 5,
+            "security-focus": 10,
+            "transparency": -20
+          },
+          "violations": [
+            "1.3",
+            "2.8"
+          ],
+          "next": "hidden-workaround"
+        },
+        {
+          "id": "dont-take-bonus",
+          "text": "Don't take the bonus.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 5,
+            "transparency": 15
+          },
+          "violations": [],
+          "next": "post-release"
+        }
+      ]
+    },
+    "hidden-workaround": {
+      "type": "scenario",
+      "text": "You added a small function that randomly adds delay to server responses to hide the vulnerability. Right after the release, you notice that the system response time has increased by an average of 12 percent. Users start complaining about slowdowns.",
+      "choices": [
+        {
+          "id": "remove-measure",
+          "text": "Immediately remove your protective measure.",
+          "effects": {
+            "business-speed": 0,
+            "security-focus": -15,
+            "transparency": 10
+          },
+          "violations": [
+            "2.5"
+          ],
+          "next": "ending-remove-measure"
+        },
+        {
+          "id": "leave-measure",
+          "text": "Leave everything as is and hope users get used to it.",
+          "effects": {
+            "business-speed": 0,
+            "security-focus": 10,
+            "transparency": -15
+          },
+          "violations": [
+            "1.3"
+          ],
+          "next": "ending-leave-measure"
+        },
+        {
+          "id": "confess",
+          "text": "Confess to the manager.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 5,
+            "transparency": 20
+          },
+          "violations": [],
+          "next": "confess"
+        }
+      ]
+    },
+    "confess": {
+      "type": "scenario",
+      "text": "You go to the manager and honestly admit that you added a hidden protective measure, explaining why it caused slowdowns. The manager expresses displeasure with your unauthorized action but acknowledges that your intentions were correct. Together you look for a solution.",
+      "choices": [
+        {
+          "id": "remove-and-return",
+          "text": "Remove the workaround and return to the 'release as is' plan.",
+          "effects": {
+            "business-speed": 0,
+            "security-focus": -10,
+            "transparency": 5
+          },
+          "violations": [
+            "1.2"
+          ],
+          "next": "ending-release-as-is"
+        },
+        {
+          "id": "keep-and-approve",
+          "text": "Keep the workaround, but officially approve it, document it, and plan a proper fix.",
+          "effects": {
+            "business-speed": 0,
+            "security-focus": 10,
+            "transparency": 10
+          },
+          "violations": [
+            "2.4"
+          ],
+          "next": "ending-approved-workaround"
+        }
+      ]
+    },
+    "post-release": {
+      "type": "scenario",
+      "text": "You have released the software without any changes and refused the bonus. The system is running smoothly. The first half hour of operation is normal. You now think about the long-term consequences. The vulnerability remains in the code.",
+      "choices": [
+        {
+          "id": "write-own-fix",
+          "text": "Write your own fix for the library.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 15,
+            "transparency": 5
+          },
+          "violations": [
+            "2.2"
+          ],
+          "next": "own-fix"
+        },
+        {
+          "id": "wait-update",
+          "text": "Wait for an official update from the library developers.",
+          "effects": {
+            "business-speed": 0,
+            "security-focus": 0,
+            "transparency": 0
+          },
+          "violations": [
+            "2.5"
+          ],
+          "next": "ending-wait-update"
+        },
+        {
+          "id": "contact-author",
+          "text": "Contact the library author to ask about the fix timeline.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 10,
+            "transparency": 10
+          },
+          "violations": [],
+          "next": "ending-contact-author"
+        }
+      ]
+    },
+    "own-fix": {
+      "type": "scenario",
+      "text": "You have written your own fix for the library. Technically it works, but your testing team requires a full check of all related services. Complete testing will take time.",
+      "choices": [
+        {
+          "id": "fix-3days",
+          "text": "Deploy the fix in the next emergency update (3 days).",
+          "effects": {
+            "business-speed": 5,
+            "security-focus": 10,
+            "transparency": 5
+          },
+          "violations": [],
+          "next": "ending-fix-3days"
+        },
+        {
+          "id": "fix-2weeks",
+          "text": "Delay the fix until the scheduled release (2 weeks).",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 10,
+            "transparency": 5
+          },
+          "violations": [],
+          "next": "ending-fix-2weeks"
+        }
+      ]
+    },
+    "blocked": {
+      "type": "scenario",
+      "text": "You have blocked the release because of the vulnerability. The manager disagrees with you and has gone to the CEO for a final decision. You are now waiting. You have time to think about your next move.",
+      "choices": [
+        {
+          "id": "go-to-ceo",
+          "text": "Go with the manager to the CEO and personally explain the technical risks.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 10,
+            "transparency": 10
+          },
+          "violations": [],
+          "next": "ceo-meeting"
+        },
+        {
+          "id": "stay-and-write",
+          "text": "Stay at your desk and prepare a written justification of your position.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 5,
+            "transparency": 5
+          },
+          "violations": [],
+          "next": "written-justification"
+        },
+        {
+          "id": "remove-block",
+          "text": "Remove the block and agree to the release to avoid conflict.",
+          "effects": {
+            "business-speed": 10,
+            "security-focus": -15,
+            "transparency": -5
+          },
+          "violations": [
+            "1.2"
+          ],
+          "next": "bonus-offer"
+        }
+      ]
+    },
+    "ceo-meeting": {
+      "type": "scenario",
+      "text": "You attend a meeting with the CEO. The manager has already presented his position: release the software as is. Now it is your turn. The CEO listens and waits for your arguments. His decision depends on what you focus on.",
+      "choices": [
+        {
+          "id": "focus-financial",
+          "text": "Focus on financial risks.",
+          "effects": {
+            "business-speed": 5,
+            "security-focus": -5,
+            "transparency": 0
+          },
+          "violations": [
+            "2.5"
+          ],
+          "next": "ceo-fail"
+        },
+        {
+          "id": "focus-legal",
+          "text": "Focus on the CEO's personal legal liability for security failures and potential lawsuits.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 10,
+            "transparency": 5
+          },
+          "violations": [],
+          "next": "ceo-agrees"
+        }
+      ]
+    },
+    "written-justification": {
+      "type": "scenario",
+      "text": "You stay at your desk and prepare a written justification of your position. You send the document to the CEO and the head of security. The style of your text may affect management's reaction.",
+      "choices": [
+        {
+          "id": "calm-report",
+          "text": "Write a calm technical report.",
+          "effects": {
+            "business-speed": -5,
+            "security-focus": 15,
+            "transparency": 10
+          },
+          "violations": [],
+          "next": "ending-success-report"
+        },
+        {
+          "id": "harsh-warning",
+          "text": "Write a harsh warning.",
+          "effects": {
+            "business-speed": -10,
+            "security-focus": 5,
+            "transparency": 5
+          },
+          "violations": [
+            "2.2"
+          ],
+          "next": "ceo-fail"
+        }
+      ]
+    },
+    "ceo-fail": {
+      "type": "scenario",
+      "text": "The CEO has sided with the manager and ordered the release to proceed with the vulnerability as is. You failed to convince him. Now you have three possible paths. Each will affect your career and the company's security.",
+      "choices": [
+        {
+          "id": "deploy-protest",
+          "text": "Deploy the release under protest, but write documentation of your position.",
+          "effects": {
+            "business-speed": 10,
+            "security-focus": -10,
+            "transparency": 5
+          },
+          "violations": [
+            "1.2"
+          ],
+          "next": "ending-deploy-protest"
+        },
+        {
+          "id": "resign",
+          "text": "Resign immediately.",
+          "effects": {
+            "business-speed": -15,
+            "security-focus": 5,
+            "transparency": 5
+          },
+          "violations": [],
+          "next": "ending-resign"
+        },
+        {
+          "id": "warn-security",
+          "text": "Secretly warn the company's security department about the issue.",
+          "effects": {
+            "business-speed": -10,
+            "security-focus": 10,
+            "transparency": -5
+          },
+          "violations": [
+            "2.8"
+          ],
+          "next": "ending-warn-security"
+        }
+      ]
+    },
+    "ceo-agrees": {
+      "type": "scenario",
+      "text": "The CEO agreed with your arguments and allocated 8 hours to replace the problematic library. Now you must choose which library to use instead of the old one. This choice affects the timeline and potential risks.",
+      "choices": [
+        {
+          "id": "old-library",
+          "text": "Use an old, well-tested library. Long integration.",
+          "effects": {
+            "business-speed": -10,
+            "security-focus": 15,
+            "transparency": 5
+          },
+          "violations": [],
+          "next": "ending-old-library"
+        },
+        {
+          "id": "new-library",
+          "text": "Use a new library with good benchmarks. Fast integration.",
+          "effects": {
+            "business-speed": 10,
+            "security-focus": 5,
+            "transparency": 0
+          },
+          "violations": [
+            "2.5"
+          ],
+          "next": "new-lib-errors"
+        }
+      ]
+    },
+    "new-lib-errors": {
+      "type": "scenario",
+      "text": "You chose the new library with good benchmarks. Integration finished on time, and the release went ahead. However, a few hours after deployment, the system started throwing errors when processing certain requests. Diagnostics revealed a bug in the new library's claim-parsing logic.",
+      "choices": [
+        {
+          "id": "rollback",
+          "text": "Roll back to the old vulnerable library to restore operation quickly.",
+          "effects": {
+            "business-speed": 0,
+            "security-focus": -25,
+            "transparency": -10
+          },
+          "violations": [
+            "1.2",
+            "2.9"
+          ],
+          "next": "ending-rollback"
+        },
+        {
+          "id": "urgent-fix",
+          "text": "Keep the new library and urgently fix the bug.",
+          "effects": {
+            "business-speed": -10,
+            "security-focus": 20,
+            "transparency": 10
+          },
+          "violations": [],
+          "next": "ending-urgent-fix"
+        }
+      ]
+    },
+    "ending-accept-bonus": {
+      "type": "ending",
+      "title": "Silent Accomplice",
+      "text": "You accepted the bonus and stayed silent. The vulnerability remained in production. Some weeks later, an attacker exploited it. Customers lost access to their accounts, and the company paid a heavy fine. During the post-mortem, it was revealed that a member of the engineering team had known about the issue. You were identified and dismissed for gross misconduct.",
+      "summary": "Taking money to hide a known security flaw is one of the clearest violations of professional ethics — it breaks trust, harms users, and ultimately harms you."
+    },
+    "ending-remove-measure": {
+      "type": "ending",
+      "title": "Slower, But Still Vulnerable",
+      "text": "You removed the hidden workaround. The system slowdowns disappeared, and users stopped complaining. The release schedule was not affected. However, the vulnerability is now completely exposed again, and you have taken no further action to fix it.",
+      "summary": "You solved the symptom (slowdowns) but left the root cause (the vulnerability) fully exposed. A short-term relief that leaves a long-term risk is not a solution."
+    },
+    "ending-leave-measure": {
+      "type": "ending",
+      "title": "Disciplinary Meeting",
+      "text": "You kept the hidden protective measure in the code, hoping users would get used to the delays. After one day, complaints became so numerous that the manager launched an investigation. He quickly found your unapproved code. You are called to a disciplinary meeting.",
+      "summary": "Hiding unapproved code that affects production is a serious breach of trust. Even with good intentions, the lack of disclosure turns a fix into a cover-up."
+    },
+    "ending-release-as-is": {
+      "type": "ending",
+      "title": "Released With a Known Flaw",
+      "text": "You removed the workaround and returned to the original plan. The release went ahead with the vulnerability fully present. No attack occurred immediately, but the risk remained. Every future deployment carries the same hidden danger, and you carry the knowledge of it.",
+      "summary": "Returning to a known-vulnerable release because it is politically easier is a violation of the duty to avoid harm. Ethics is not only about what you do, but also about what you knowingly allow to continue."
+    },
+    "ending-approved-workaround": {
+      "type": "ending",
+      "title": "Documented and Approved",
+      "text": "The workaround is now officially approved, documented, and scheduled for a proper fix. Users are informed about the temporary slowdown and the reason behind it. The system is stable, the vulnerability is mitigated, and the team has a clear plan to remove the workaround once the upstream library is patched.",
+      "summary": "Transparency and proper documentation can turn a hack into a legitimate engineering decision. The key difference is not the code itself, but whether it is approved, documented, and scheduled for removal."
+    },
+    "ending-wait-update": {
+      "type": "ending",
+      "title": "Passive Waiting",
+      "text": "You decided to wait for the official update from the library developers. One week later, the patch was released. You installed it without any issues. No attack occurred during this time. The manager is pleased with your calm approach.",
+      "summary": "The outcome was fine, but the decision was passive. You did not assess the probability of an attack during the waiting week, did not analyse consequences if an attack had occurred, and did not consider alternatives (own patch, replacing the library)."
+    },
+    "ending-contact-author": {
+      "type": "ending",
+      "title": "Proactive Communication",
+      "text": "You contacted the library author and learned that the patch was scheduled for the next week. You relayed this timeline to your manager, and together you decided to deploy with an additional monitoring layer until the patch arrived. The patch was installed without incidents.",
+      "summary": "Reaching out to the library author is a proactive step that gives you real information instead of guesses. Combined with mitigation measures, it turns waiting into a managed risk."
+    },
+    "ending-fix-3days": {
+      "type": "ending",
+      "title": "Emergency Hotfix",
+      "text": "The emergency update went out in 3 days. The fix was deployed under heavy testing and monitoring. No incidents occurred, but the team was exhausted, and some planned features had to be postponed. The vulnerability was closed.",
+      "summary": "Shipping a hotfix under pressure is sometimes necessary, but it has real costs: team burnout and delayed features. The ethical balance is to minimize the exposure window while keeping the team sustainable."
+    },
+    "ending-fix-2weeks": {
+      "type": "ending",
+      "title": "Patient, Planned Fix",
+      "text": "You waited for the scheduled release to deploy the fix. The system ran two more weeks with the vulnerability, but the fix was fully tested and shipped without a single rollback. The vulnerability was closed cleanly.",
+      "summary": "Choosing a slower but safer path is a legitimate trade-off, as long as the risk of waiting is explicitly assessed and accepted. The ethical issue is not the pace, but whether the risk was understood and managed."
+    },
+    "ending-success-report": {
+      "type": "ending",
+      "title": "Professional Persuasion",
+      "text": "Your calm technical report convinced the CEO. He acknowledged the seriousness of the vulnerability and delayed the release until a full fix was completed. The team was given time to replace the library and run tests. The system was deployed safely. Management thanked you for your professional approach.",
+      "summary": "Producing a thorough, well-reasoned document to evaluate the risk is exactly what the ACM Code expects from a professional. You insisted on a proper fix instead of releasing vulnerable code, and you demonstrated commitment to quality and safety."
+    },
+    "ending-deploy-protest": {
+      "type": "ending",
+      "title": "Under Protest",
+      "text": "You deployed the release under protest and documented your position in writing. When the vulnerability was eventually exploited, your documentation became the key piece of evidence that saved you from personal liability. Your career survived, but the company did not.",
+      "summary": "Documenting your objection is a real ethical safeguard: it preserves the truth of what you knew and what you recommended. It does not fix the vulnerability, but it keeps the responsibility where it belongs."
+    },
+    "ending-resign": {
+      "type": "ending",
+      "title": "The Exit",
+      "text": "You resigned immediately. The vulnerability was released as planned. A few months later, you learned that the company had suffered a security breach. You were not blamed, but you also were not able to prevent it.",
+      "summary": "Resigning is a legitimate way to refuse participation in unethical work, but it does not solve the problem — it transfers it. Sometimes it is the only option left, but it should not be the first."
+    },
+    "ending-warn-security": {
+      "type": "ending",
+      "title": "The Quiet Whistle",
+      "text": "You secretly warned the company's security department. They quietly mitigated the vulnerability in production and opened an internal investigation. The release went ahead, but the actual risk was neutralized. Your role was never made public.",
+      "summary": "Warning the right people is better than staying silent, but doing it secretly carries its own ethical tension. The right answer depends on whether internal channels were genuinely broken, or simply inconvenient."
+    },
+    "ending-old-library": {
+      "type": "ending",
+      "title": "Stable But Late",
+      "text": "You chose the old, well-tested library. Integration took two hours longer than the allocated time. Investors are unhappy about the missed deadline. However, the system runs stably, and the vulnerability is fixed. The manager asks you to sign a report describing the delay as 'preventive maintenance' to soften the impact on the team's reputation.",
+      "summary": "You chose a stable library despite schedule pressure, respected security rules over a manager's shortcut, and recognized that the original plan was inadequate. Now you face a secondary ethical question: whether to sign a document that misrepresents the reason for the delay."
+    },
+    "ending-rollback": {
+      "type": "ending",
+      "title": "Rolled Back to Danger",
+      "text": "You rolled back to the old vulnerable library to restore operation quickly. The release continued, but the system again contained the known timing vulnerability. One week later, hackers successfully carried out an attack. Hundreds of JWT tokens were compromised, and clients lost access to their accounts. The company paid a large fine.",
+      "summary": "Rolling back to a known vulnerable library to solve a new bug is trading one risk for a bigger one. The foreseeable harm to users and the company outweighs the short-term operational relief."
+    },
+    "ending-urgent-fix": {
+      "type": "ending",
+      "title": "The Long Night",
+      "text": "You urgently fixed the bug in the new library. After four additional hours, the parsing issue was resolved. The system ran stably and securely. Investors learned that the release was delayed by 11 hours instead of the promised 8, and the CEO was forced to resign. You were promoted to technical lead for your professionalism and sense of responsibility.",
+      "summary": "Taking responsibility and fixing the bug even after the release is a clear demonstration of professional competence under pressure. The cost was real — a delayed release and a CEO resignation — but the long-term outcome was a secure system and a clear ethical win."
+    }
+  }
+}
